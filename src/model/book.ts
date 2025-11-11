@@ -32,9 +32,14 @@ export enum BookStatus {
     REMOVED = 'removed'
 }
 
-export type PickRecord = {
+export type Reader = {
     readerId: number,
-    readerName: string,
+    reader: string,
+    age?: number,
+    books?: Book[]
+}
+
+export type PickRecord = Reader & {
     pickDate: string,
     returnDate: string | null
 }

@@ -1,8 +1,15 @@
 import {BookService} from "../service/BookService.js";
 import {bookServiceEmbedded} from "../service/BookServiceImplEmbedded.js";
-import {NextFunction, Request, Response} from "express";
+import { Request, Response} from "express";
 import {Book, BookDto} from "../model/book.js";
-import {convertBookDtoToBook} from "../utils/tools.js";
+import {convertBookDtoToBook, convertBookToDto} from "../utils/tools.js";
+import {bodySchema} from "../schemas/bodySchema.js";
+import {HttpError} from "../errorHandler/HttpError.js";
+
+// то что не меняется (айди например) - парамс
+//то, что меняется, - бади
+//фильтрация - квери
+
 
 export class BookController {
 
@@ -10,7 +17,14 @@ export class BookController {
 
     addBook = async (req: Request, res: Response) => {
 
+
         const dto = req.body as BookDto;
+        const {error} = bodySchema.validate(req.body);
+
+        if (error) {
+            throw new HttpError(400, error.message);
+        }
+
         const book: Book = convertBookDtoToBook(dto);
         const result = await this.service.addBook(book); //резалт не проверяем, если эта строчка отработала, то ок, если нет - сам сервис кинет ошибку
         res.status(201).json(result);
@@ -20,6 +34,41 @@ export class BookController {
         const result = await this.service.getAllBooks();
         res.json(result);
     }
+
+    getBookByAuthor = async (req: Request, res: Response) => {
+        const author = req.query.author as string;
+        const result = await this.service.getBookByAuthor(author);
+        const resultDto = result.map(item => convertBookToDto(item));
+        res.json(resultDto);
+    }
+
+    pickBook = async (req: Request, res: Response) => {
+        const {id} = req.params;
+        const {reader, readerId} = req.body;
+
+        const {error} = bodySchema.validate(req.body);
+        if (error) {
+            throw new HttpError(400, error.message);
+        }
+
+        const result = await this.service.pickBook(id, reader, readerId);
+        res.json(result);
+    }
+
+    removeBook = async (req: Request, res: Response) => {
+        const {id} = req.params;                                               //DELETE/PUT конкретного объекта через params (/books/:id)
+        const result = await this.service.removeBook(id);
+        const resultDto = convertBookToDto(result);
+        res.json(resultDto);
+    }
+
+    returnBook = async (req: Request, res: Response) => {
+        const id = req.params.id;
+        const result = await this.service.returnBook(id);
+        res.json(result);
+    }
+
+
 
 }
 

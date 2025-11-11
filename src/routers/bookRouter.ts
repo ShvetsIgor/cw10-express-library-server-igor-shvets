@@ -5,3 +5,7 @@ export const bookRouter = express.Router();
 
 bookRouter.get('/', bookController.getAllBooks);
 bookRouter.post('/', bookController.addBook); // (req, res) => {bookController.addBook(req, res)}
+bookRouter.get('/byAuthor', bookController.getBookByAuthor);
+bookRouter.delete('/books/:id', bookController.removeBook);
+bookRouter.patch('/books/:id/remove', bookController.returnBook);
+bookRouter.patch('/books/:id/pick', bookController.pickBook)

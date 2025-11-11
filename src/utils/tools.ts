@@ -20,3 +20,12 @@ export const convertBookDtoToBook = (dto: BookDto): Book => { //принимае
         year: dto.year
     }
 }
+
+export const convertBookToDto = (book: Book): BookDto => {
+    return {
+        title: book.title,
+        author: book.author,
+        genre: book.genre,
+        year: book.year
+    }
+}
