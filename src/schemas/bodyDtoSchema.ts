@@ -1,4 +1,4 @@
-import {BookGenres, BookStatus, PickRecord} from "../model/book.js";
+import {BookGenres} from "../model/book.js";
 import Joi from "joi";
 
 export const bodyDtoSchema = Joi.object({
