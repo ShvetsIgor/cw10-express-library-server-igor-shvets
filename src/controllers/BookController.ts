@@ -17,8 +17,6 @@ export class BookController {
     private service: BookService = bookServiceEmbedded;
 
     addBook = async (req: Request, res: Response) => {
-
-
         const dto = req.body as BookDto;
         const {error} = bodyDtoSchema.validate(req.body);
 
@@ -68,8 +66,6 @@ export class BookController {
         const result = await this.service.returnBook(id);
         res.json(result);
     }
-
-
 
 }
 
