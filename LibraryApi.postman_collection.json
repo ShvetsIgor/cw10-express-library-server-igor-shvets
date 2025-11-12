@@ -1,0 +1,185 @@
+{
+	"info": {
+		"_postman_id": "41f1146c-cc6c-4adf-a9b1-dd828f631746",
+		"name": "LibraryApi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49499944",
+		"_collection_link": "https://www.postman.com/shvetsigor-258001/workspace/tel-ran-back-end/collection/49499944-41f1146c-cc6c-4adf-a9b1-dd828f631746?action=share&source=collection_link&creator=49499944"
+	},
+	"item": [
+		{
+			"name": "getAllBooks",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": 1,\r\n    \"userId\": 1,\r\n    \"title\": \"Title of user 1\",\r\n    \"text\": \"This is the first post\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gerBookByAuthor",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": 1,\r\n    \"userId\": 1,\r\n    \"title\": \"Title of user 1\",\r\n    \"text\": \"This is the first post\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/byAuthor?author=King",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"byAuthor"
+					],
+					"query": [
+						{
+							"key": "author",
+							"value": "King"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "addBook",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Book number 1\",\r\n    \"author\": \"King\",\r\n    \"genre\": \"detective\",\r\n    \"year\": 1990,\r\n    \"quantity\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "removeBook",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Book number 1\",\r\n    \"author\": \"King\",\r\n    \"genre\": \"detective\",\r\n    \"year\": 1990,\r\n    \"quantity\": 1\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/books/165",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"books",
+						"165"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "pickBook",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"reader\": \"JONNY\", \r\n    \"readerId\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/books/pick/386",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"books",
+						"pick",
+						"386"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "returnBook",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3050/api/books/return/386",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"books",
+						"return",
+						"386"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

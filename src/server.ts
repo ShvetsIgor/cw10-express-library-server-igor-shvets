@@ -5,12 +5,15 @@ import {bookRouter} from "./routers/bookRouter.js";
 
 export const launchServer = () => {
     const app = express();
+
+    // ======================== Middleware ========================
+    app.use(express.json());
+
     app.listen(PORT, () => {
         console.log(`Server is running on http://localhost:${PORT}`);
     })
 
-    // ======================== Middleware ========================
-    app.use(express.json());
+
 
 
     // ======================== Routers ===========================

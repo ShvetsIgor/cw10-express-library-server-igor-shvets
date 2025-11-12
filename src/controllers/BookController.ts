@@ -3,8 +3,9 @@ import {bookServiceEmbedded} from "../service/BookServiceImplEmbedded.js";
 import { Request, Response} from "express";
 import {Book, BookDto} from "../model/book.js";
 import {convertBookDtoToBook, convertBookToDto} from "../utils/tools.js";
-import {bodySchema} from "../schemas/bodySchema.js";
+import {bodyDtoSchema} from "../schemas/bodyDtoSchema.js";
 import {HttpError} from "../errorHandler/HttpError.js";
+import {pickBookSchema} from "../schemas/pickBookSchema.ts";
 
 // то что не меняется (айди например) - парамс
 //то, что меняется, - бади
@@ -19,7 +20,7 @@ export class BookController {
 
 
         const dto = req.body as BookDto;
-        const {error} = bodySchema.validate(req.body);
+        const {error} = bodyDtoSchema.validate(req.body);
 
         if (error) {
             throw new HttpError(400, error.message);
@@ -46,7 +47,7 @@ export class BookController {
         const {id} = req.params;
         const {reader, readerId} = req.body;
 
-        const {error} = bodySchema.validate(req.body);
+        const {error} = pickBookSchema.validate(req.body);
         if (error) {
             throw new HttpError(400, error.message);
         }

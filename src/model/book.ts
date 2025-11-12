@@ -1,4 +1,3 @@
-//Dto - data transfer object - объект, у которого нет понятия поля в виде объекта (типа объект в объекте). Кусок информации, который прилетает по сети
 export type BookDto = {
     title: string,
     author: string,

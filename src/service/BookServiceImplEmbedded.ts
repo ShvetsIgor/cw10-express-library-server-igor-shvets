@@ -1,5 +1,5 @@
 import {BookService} from "./BookService.ts";
-import {Book, BookStatus} from "../model/book.ts";
+import {Book, BookStatus, PickRecord} from "../model/book.ts";
 import {HttpError} from "../errorHandler/HttpError.js";
 
 
@@ -37,8 +37,11 @@ class BookServiceImplEmbedded implements BookService {
         if (book.status === BookStatus.ON_HAND)
             throw new HttpError(400, `Book with id: ${id} is on hand`);
 
-        book.pickList.push(
-            {...readerRecord, pickDate: new Date().toISOString(), returnDate: null})
+        const newPick: PickRecord = {
+            ...readerRecord, pickDate: new Date().toISOString(), returnDate: null
+        }
+        book.pickList.push(newPick);
+
         book.status = BookStatus.ON_HAND;
         return Promise.resolve();
     }
@@ -59,6 +62,9 @@ class BookServiceImplEmbedded implements BookService {
             throw new HttpError(404, `Book with id: ${id} not found`);
         if (book.status !== BookStatus.ON_HAND)
             throw new HttpError(400, `Book with id: ${id} is not on hand`);
+
+        const lastPick = book.pickList.slice().reverse().find((item => item.returnDate === null))!;
+        lastPick.returnDate = new Date().toISOString();
 
         book.status = BookStatus.IN_STOCK;
         return Promise.resolve();
