@@ -1,11 +1,39 @@
 import {BookService} from "./BookService.ts";
-import {Book, BookStatus, PickRecord} from "../model/book.ts";
+import {Book, BookGenres, BookStatus, PickRecord} from "../model/book.ts";
 import {HttpError} from "../errorHandler/HttpError.js";
 
 
 class BookServiceImplEmbedded implements BookService {
 
-    private books: Book[] = [];
+    private books: Book[] = [
+        {
+            id: "1",
+            title: "1984",
+            author: "George Orwell",
+            genre: BookGenres.DYSTOPIA,
+            year: 1949,
+            status: BookStatus.IN_STOCK,
+            pickList: []
+        },
+        {
+            id: "2",
+            title: "The Hobbit",
+            author: "J.R.R. Tolkien",
+            genre: BookGenres.FANTASY,
+            year: 1937,
+            status: BookStatus.IN_STOCK,
+            pickList: []
+        },
+        {
+            id: "3",
+            title: "To Kill a Mockingbird",
+            author: "Harper Lee",
+            genre: BookGenres.ROMANTIC,
+            year: 1960,
+            status: BookStatus.IN_STOCK,
+            pickList: []
+        }
+    ];
 
     addBook(book: Book): Promise<void> {
         if (this.books.find(item => item.id === book.id))

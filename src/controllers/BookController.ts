@@ -51,7 +51,7 @@ export class BookController {
         }
 
         const result = await this.service.pickBook(id, reader, readerId);
-        res.json(result);
+        res.send(`Book with id ${id} has been picked by ${reader}`);
     }
 
     removeBook = async (req: Request, res: Response) => {
@@ -63,8 +63,9 @@ export class BookController {
 
     returnBook = async (req: Request, res: Response) => {
         const id = req.params.id;
+        const { reader } = req.body;
         const result = await this.service.returnBook(id);
-        res.json(result);
+        res.send(`Book with id ${id} has been returned by ${reader}`);
     }
 
 }
