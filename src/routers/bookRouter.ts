@@ -3,9 +3,9 @@ import {bookController} from "../controllers/BookController.js";
 
 export const bookRouter = express.Router();
 
-bookRouter.get('/', bookController.getAllBooks);
-bookRouter.post('/', bookController.addBook); // (req, res) => {bookController.addBook(req, res)}
-bookRouter.get('/byAuthor', bookController.getBookByAuthor);
-bookRouter.delete('/books/:id', bookController.removeBook);
-bookRouter.patch('/books/return/:id', bookController.returnBook);
-bookRouter.patch('/books/pick/:id', bookController.pickBook)
+bookRouter.get('/', bookController.getAllBooks); //bookRouter.get('/', bookController.getAllBooks.bind(bookController); = bind дает this, строго привязывет к функции в скобках
+bookRouter.post('/', bookController.addBook); // (req, res) => {bookController.addBook(req, res)} = так пишем, чтобы контекст не терять, либо рефернс как сделано
+bookRouter.get('/byAuthor', bookController.getBookByAuthor); // (req, res) => {bookController.getBookByAuthor(req, res)}
+bookRouter.delete('/books/:id', bookController.removeBook); // (req, res) => {bookController.removeBook(req, res)}
+bookRouter.patch('/books/return/:id', bookController.returnBook); // (req, res) => {bookController.returnBook(req, res)}
+bookRouter.patch('/books/pick/:id', bookController.pickBook) // (req, res) => {bookController.pickBook(req, res)}
