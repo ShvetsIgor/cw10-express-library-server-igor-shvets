@@ -63,9 +63,9 @@ export class BookController {
 
     returnBook = async (req: Request, res: Response) => {
         const id = req.params.id;
-        const { reader } = req.body;
+        // const {reader} = req.body as {reader: string}; ToDo
         const result = await this.service.returnBook(id);
-        res.send(`Book with id ${id} has been returned by ${reader}`);
+        res.send(`Book with id ${id} has been returned`); //add from {reader}
     }
 
 }

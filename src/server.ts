@@ -2,17 +2,27 @@ import express from 'express';
 import {PORT} from "./configurations/appConfig.js";
 import {errorHandler} from "./errorHandler/errorHandler.js";
 import {bookRouter} from "./routers/bookRouter.js";
+import morgan from "morgan";
+import * as fs from "node:fs";
 
 export const launchServer = () => {
     const app = express();
-
-    // ======================== Middleware ========================
-    app.use(express.json());
 
     app.listen(PORT, () => {
         console.log(`Server is running on http://localhost:${PORT}`);
     })
 
+    const logStream = fs.createWriteStream('app.log', {flags: 'a'})
+
+    // ======================== Middleware ========================
+    app.use(express.json());
+
+    app.use(morgan('combined')) //morgan logger
+    app.use(morgan('common', {stream: logStream}))
+
+    // winston
+    // pino
+    // Log4js
 
     // ======================== Routers ===========================
     app.use('/api', bookRouter);

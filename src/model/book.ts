@@ -38,7 +38,9 @@ export type Reader = {
     books?: Book[]
 }
 
-export type PickRecord = Reader & {
+export type PickRecord = {
+    readerId: number,
+    reader: string,
     pickDate: string,
     returnDate: string | null
 }
