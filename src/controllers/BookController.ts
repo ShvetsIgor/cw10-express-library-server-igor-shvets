@@ -3,9 +3,10 @@ import {bookServiceEmbedded} from "../service/BookServiceImplEmbedded.js";
 import { Request, Response} from "express";
 import {Book, BookDto} from "../model/book.js";
 import {convertBookDtoToBook, convertBookToDto} from "../utils/tools.js";
-import {bookDtoSchema} from "../schemas/bookDtoSchema.js";
+// import {bookDtoSchema} from "../schemas/bookDtoSchema.js";
 import {HttpError} from "../errorHandler/HttpError.js";
-import {pickBookSchema} from "../schemas/pickBookSchema.ts";
+import {bookServiceMongo} from "../service/BookServiceImplMongo.ts";
+// import {pickBookSchema} from "../schemas/pickBookSchema.ts";
 
 // то что не меняется (айди например) - парамс
 //то, что меняется, - бади
@@ -14,15 +15,16 @@ import {pickBookSchema} from "../schemas/pickBookSchema.ts";
 
 export class BookController {
 
-    private service: BookService = bookServiceEmbedded;
+    // private service: BookService = bookServiceEmbedded;
+    private service: BookService = bookServiceMongo;
 
     addBook = async (req: Request, res: Response) => {
         const dto = req.body as BookDto;
-        const {error} = bookDtoSchema.validate(req.body);
-
-        if (error) {
-            throw new HttpError(400, error.message);
-        }
+        // const {error} = bookDtoSchema.validate(req.body);
+        //
+        // if (error) {
+        //     throw new HttpError(400, error.message);
+        // }
 
         const book: Book = convertBookDtoToBook(dto);
         const result = await this.service.addBook(book); //резалт не проверяем, если эта строчка отработала, то ок, если нет - сам сервис кинет ошибку
@@ -43,15 +45,15 @@ export class BookController {
 
     pickBook = async (req: Request, res: Response) => {
         const {id} = req.params;
-        const {reader, readerId} = req.body;
+        const {readerName, readerId} = req.body;
 
-        const {error} = pickBookSchema.validate(req.body);
-        if (error) {
-            throw new HttpError(400, error.message);
-        }
+        // const {error} = pickBookSchema.validate(req.body);
+        // if (error) {
+        //     throw new HttpError(400, error.message);
+        // }
 
-        const result = await this.service.pickBook(id, reader, readerId);
-        res.send(`Book with id ${id} has been picked by ${reader}`);
+        const result = await this.service.pickBook(id, readerName, readerId);
+        res.send(`Book with id ${id} has been picked by ${readerName}`);
     }
 
     removeBook = async (req: Request, res: Response) => {

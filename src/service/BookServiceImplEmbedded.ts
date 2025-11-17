@@ -65,8 +65,11 @@ class BookServiceImplEmbedded implements BookService {
         if (book.status === BookStatus.ON_HAND)
             throw new HttpError(400, `Book with id: ${id} is on hand`);
 
-        const newPick: PickRecord = {
-            ...readerRecord, pickDate: new Date().toISOString(), returnDate: null
+        const newPick = {
+            readerName: reader,
+            readerId: readerId,
+            pickDate: new Date().toISOString(),
+            returnDate: null
         }
         book.pickList.push(newPick);
 

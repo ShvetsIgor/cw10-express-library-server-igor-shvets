@@ -31,16 +31,16 @@ export enum BookStatus {
     REMOVED = 'removed'
 }
 
-export type Reader = {
-    readerId: number,
-    reader: string,
-    age?: number,
-    books?: Book[]
-}
+// export type Reader = {
+//     readerId: number,
+//     reader: string,
+//     age?: number,
+//     books?: Book[]
+// }
 
 export type PickRecord = {
     readerId: number,
-    reader: string,
+    readerName: string,
     pickDate: string,
     returnDate: string | null
 }
