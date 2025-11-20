@@ -1,11 +1,12 @@
 import {BookService} from "../service/BookService.js";
-import {bookServiceEmbedded} from "../service/BookServiceImplEmbedded.js";
+// import {bookServiceEmbedded} from "../service/BookServiceImplEmbedded.js";
 import { Request, Response} from "express";
 import {Book, BookDto} from "../model/book.js";
 import {convertBookDtoToBook, convertBookToDto} from "../utils/tools.js";
 // import {bookDtoSchema} from "../schemas/bookDtoSchema.js";
-import {HttpError} from "../errorHandler/HttpError.js";
-import {bookServiceMongo} from "../service/BookServiceImplMongo.ts";
+// import {HttpError} from "../errorHandler/HttpError.js";
+// import {bookServiceMongo} from "../service/BookServiceImplMongo.ts";
+import {bookServiceSQL} from "../service/BookServiceImplSQL.ts";
 // import {pickBookSchema} from "../schemas/pickBookSchema.ts";
 
 // то что не меняется (айди например) - парамс
@@ -16,7 +17,8 @@ import {bookServiceMongo} from "../service/BookServiceImplMongo.ts";
 export class BookController {
 
     // private service: BookService = bookServiceEmbedded;
-    private service: BookService = bookServiceMongo;
+    // private service: BookService = bookServiceMongo;
+    private service: BookService = bookServiceSQL;
 
     addBook = async (req: Request, res: Response) => {
         const dto = req.body as BookDto;
