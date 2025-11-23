@@ -23,11 +23,11 @@ export class BookServiceImplSQL implements BookService{
          FROM books b LEFT JOIN books_readers br ON b.id = br.book_id`
         );
 
-        const map: Record<string, Book> = {};
+        const map: Record<string, Book> = {}; //empty object
 
         for (const row of rows as any[]) {
 
-            if (!map[row.id]) {
+            if (!map[row.id]) {             //проверяем, и создаем книгу только 1 раз
                 map[row.id] = {
                     id: row.id,
                     title: row.title,
