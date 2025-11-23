@@ -1,4 +1,4 @@
-import {Book, BookDto, BookGenres, BookStatus} from "../model/book.js";
+import {Book, BookDto, BookGenres, BookStatus, PickRecord, Reader} from "../model/book.js";
 import {HttpError} from "../errorHandler/HttpError.js";
 import { v4 as uuidv4 } from 'uuid';
 
@@ -31,3 +31,19 @@ export const convertBookToDto = (book: Book): BookDto => {
         year: book.year
     }
 }
+
+export const convertFromDbReader = (raw: any): Reader => {
+    return {
+        readerId: raw.reader_id,
+        readerName: raw.reader_name
+    }
+}
+
+export const convertFromDbPickRecord = (raw: any): PickRecord => {
+    return {
+        readerId: raw.reader_id,
+        readerName: raw.reader_name,
+        pickDate: raw.pick_date.toISOString().slice(0, 10),
+        returnDate: raw.return_date ? raw.return_date.toISOString().slice(0, 10) : null
+    }
+};

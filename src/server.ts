@@ -1,15 +1,18 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from 'express';
 import {PORT} from "./configurations/appConfig.js";
 import {errorHandler} from "./errorHandler/errorHandler.js";
 import {bookRouter} from "./routers/bookRouter.js";
 import morgan from "morgan";
 import * as fs from "node:fs";
-import dotenv from "dotenv";
+
+
 
 export const launchServer = () => {
     const app = express();
 
-    dotenv.config();
+
 
     // app.listen(PORT, () => {
     //     console.log(`Server is running on http://localhost:${PORT}`);

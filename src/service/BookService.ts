@@ -1,4 +1,4 @@
-import {Book} from "../model/book.js";
+import {Book, PickRecord} from "../model/book.js";
 
 
 export interface BookService {

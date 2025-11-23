@@ -1,9 +1,9 @@
 import mysql from "mysql2/promise"
 import dotenv from "dotenv";
-
+dotenv.config(); //
 export const PORT = 3050;
 
-export const DB = process.env.db || 'mongodb+srv://Igor_Shvets:btozd6NyDmREUOH6@cluster0.hnggvzn.mongodb.net/library?appName=Cluster0';
+export const DB = process.env.DB || 'mongodb+srv://Igor_Shvets:btozd6NyDmREUOH6@cluster0.hnggvzn.mongodb.net/library?appName=Cluster0';
 
 export const pool = mysql.createPool({
     host: process.env.SQL_HOST,
