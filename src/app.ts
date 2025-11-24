@@ -13,13 +13,8 @@ import mongoose from "mongoose";
 // })
 
 
-mongoose.connect(process.env.DB as string).then(() => {
+mongoose.connect(process.env.ACCOUNT_DB as string).then(() => {
     console.log("Connected with Mongo");
-    // console.log('ENV IN DB MODULE:', {
-    //     user: process.env.SQL_USER,
-    //     password: process.env.SQL_PASSWORD,
-    //     db: process.env.SQL_DB_NAME,
-    // });
     launchServer();
 }).catch(err => {
     console.log('Mongo connection failed', err.message);

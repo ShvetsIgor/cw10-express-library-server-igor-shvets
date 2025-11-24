@@ -1,6 +1,8 @@
-import {Book, BookDto, BookGenres, BookStatus, PickRecord, Reader} from "../model/book.js";
+import {Book, BookDto, BookGenres, BookStatus} from "../model/book.js";
 import {HttpError} from "../errorHandler/HttpError.js";
 import { v4 as uuidv4 } from 'uuid';
+import {Reader, ReaderDto} from "../model/reader.ts";
+import bcrypt from 'bcryptjs';
 
 export function getGenre(genre: string) {
 
@@ -32,18 +34,17 @@ export const convertBookToDto = (book: Book): BookDto => {
     }
 }
 
-export const convertFromDbReader = (raw: any): Reader => {
-    return {
-        readerId: raw.reader_id,
-        readerName: raw.reader_name
-    }
-}
+export const convertReaderDtoToReader = (readerDto: ReaderDto) => {
 
-export const convertFromDbPickRecord = (raw: any): PickRecord => {
-    return {
-        readerId: raw.reader_id,
-        readerName: raw.reader_name,
-        pickDate: raw.pick_date.toISOString().slice(0, 10),
-        returnDate: raw.return_date ? raw.return_date.toISOString().slice(0, 10) : null
+    const salt = bcrypt.genSaltSync(10);
+
+    const reader: Reader = {
+        _id: readerDto.id,
+        birthDate: readerDto.birthDate,
+        email: readerDto.email,
+        passHash: bcrypt.hashSync(readerDto.password, salt),
+        username: readerDto.username
     }
-};
+
+    return reader;
+}
