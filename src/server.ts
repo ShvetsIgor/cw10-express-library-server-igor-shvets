@@ -1,5 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config();
+//import dotenv from "dotenv";
+//dotenv.config(); //тут не надо -> подключаем в appConfig
 import express from 'express';
 import {PORT} from "./configurations/appConfig.js";
 import {errorHandler} from "./errorHandler/errorHandler.js";

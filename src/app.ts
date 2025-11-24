@@ -1,5 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config(); //подгружаем енв
+//import dotenv from "dotenv";
+//dotenv.config(); //тут не надо -> подключаем в appConfig
 import {launchServer} from "./server.js";
 import mongoose from "mongoose";
 // import {DB} from "./configurations/appConfig.ts";

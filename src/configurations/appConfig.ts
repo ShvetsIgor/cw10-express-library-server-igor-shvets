@@ -1,6 +1,6 @@
 import mysql from "mysql2/promise"
 import dotenv from "dotenv";
-dotenv.config(); //
+dotenv.config(); //достаточно только тут энв
 export const PORT = 3050;
 
 export const DB = process.env.DB || 'mongodb+srv://Igor_Shvets:btozd6NyDmREUOH6@cluster0.hnggvzn.mongodb.net/library?appName=Cluster0';

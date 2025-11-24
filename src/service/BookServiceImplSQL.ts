@@ -1,7 +1,34 @@
 import {BookService} from "./BookService.ts";
-import {Book, PickRecord} from "../model/book.ts";
+import {Book, BookStatus, PickRecord} from "../model/book.ts";
 import {pool} from "../configurations/appConfig.ts";
 import {HttpError} from "../errorHandler/HttpError.ts";
+
+/*
+pool.query => [
+  rows,         [0] -> raws from table
+  fields        [1] → fields and metadata of table (title, varchar/int... etc)
+]
+ */
+
+/* ======================== TABLES =============================
+create table readers (
+reader_id int unsigned not null auto_increment,
+reader_name varchar(30) not null default 'Default Name',
+primary key (reader_id)
+);
+
+create table books_readers (
+book_id varchar(36) not null,
+reader_id int unsigned not null,
+reader_name varchar(36) not null,
+pick_date date not null,
+return_date date default null,
+primary key (book_id, reader_id, pick_date),
+foreign key (book_id) REFERENCES books(id)
+	on delete CASCADE
+	on update CASCADE
+);
+ */
 
 export class BookServiceImplSQL implements BookService{
 
@@ -27,7 +54,7 @@ export class BookServiceImplSQL implements BookService{
 
         for (const row of rows as any[]) {
 
-            if (!map[row.id]) {             //проверяем, и создаем книгу только 1 раз
+            if (!map[row.id]) {
                 map[row.id] = {
                     id: row.id,
                     title: row.title,
@@ -62,6 +89,15 @@ export class BookServiceImplSQL implements BookService{
 
     async pickBook(id: string, readerName: string, readerId: number): Promise<void> {
 
+        const [findBook] = await pool.query('SELECT status FROM books WHERE id = ?', [id]);
+        const [book] = findBook as Book[];
+        if (!book) throw new HttpError(404, `Book with id: ${id} not found`);
+
+        if (book.status === 'on_hand')
+            throw new HttpError(400, `Book with id: ${id} is on hand`);
+        if (book.status === 'removed')
+            throw new HttpError(400, `Book with id: ${id} is marked as "removed"`)
+
         const [changeStatus] = await pool.query(
             'UPDATE books SET status = "on_hand" WHERE id = ?',
                 [id]);
@@ -73,8 +109,20 @@ export class BookServiceImplSQL implements BookService{
 
     }
 
-    removeBook(id: string): Promise<Book> {
-        throw "";
+    async removeBook(id: string): Promise<Book> {
+
+        const [raws] = await pool.query('SELECT * FROM books WHERE id = ?', [id]);
+        const [book] = raws as Book[];
+
+        if (!book)
+            throw new HttpError(404, `Book with id: ${id} not found`);
+
+        if(book.status === 'on_hand')
+            throw new HttpError(400, `Book with id: ${id} is on hand`);
+
+        await pool.query('UPDATE books SET status = ? WHERE id = ?', [BookStatus.REMOVED ,id])
+
+        return {...book, status: BookStatus.REMOVED};
     }
 
     async returnBook(id: string): Promise<void> {
