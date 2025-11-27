@@ -1,7 +1,7 @@
 import express from "express";
 import {bookController} from "../controllers/BookController.js";
 import {bodyValidator} from "../middleware/bodyValidator.ts";
-import {bookJoiSchema, readerJoiSchema} from "../schemas/joiSchemas.ts";
+import {bookJoiSchema, readerJoiSchema} from "../utils/joiSchemas.ts";
 
 export const bookRouter = express.Router();
 

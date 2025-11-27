@@ -1,12 +1,14 @@
 //import dotenv from "dotenv";
 //dotenv.config(); //тут не надо -> подключаем в appConfig
 import express from 'express';
-import {PORT} from "./configurations/appConfig.js";
+import {PORT, skipRoutesArr} from "./configurations/appConfig.js";
 import {errorHandler} from "./errorHandler/errorHandler.js";
 import {bookRouter} from "./routers/bookRouter.js";
 import morgan from "morgan";
 import * as fs from "node:fs";
 import {accountRouter} from "./routers/accountRouter.ts";
+import {authenticate, skipRoutes} from "./middleware/authentication.ts";
+import {accountServiceMongo} from "./service/AccountServiceImplMongo.ts";
 
 
 
@@ -26,6 +28,9 @@ export const launchServer = () => {
     const logStream = fs.createWriteStream('app.log', {flags: 'a'})
 
     // ======================== Middleware ========================
+    app.use(authenticate(accountServiceMongo));
+    app.use(skipRoutes(skipRoutesArr));
+
     app.use(express.json());
 
     app.use(morgan('combined')) //morgan logger

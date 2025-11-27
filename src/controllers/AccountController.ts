@@ -1,43 +1,43 @@
-import { Request, Response} from "express";
-import {Reader, ReaderDto} from "../model/reader.ts";
-import {accountServiceMongo} from "../service/AccountServiceImplMongo.ts";
-import {HttpError} from "../errorHandler/HttpError.ts";
-import {convertReaderDtoToReader} from "../utils/tools.ts";
+import {Request, Response} from "express";
+import {Reader, ReaderDto, UpdateReaderDto} from "../model/reader.js";
+import {accountServiceMongo} from "../service/AccountServiceImplMongo.js";
+import {HttpError} from "../errorHandler/HttpError.js";
+import {convertReaderDtoToReader} from "../utils/tools.js";
 
 class AccountController {
-
     service = accountServiceMongo;
 
-    createReader = async (req: Request, res: Response) => {
-        const body = req.body as ReaderDto; //потому что будет валидатор и он проверит что соответствует типу ReaderDto
+    createAccount = async (req: Request, res: Response) => {
+        const body = req.body as ReaderDto;
         const reader: Reader = convertReaderDtoToReader(body);
-
         await this.service.createAccount(reader);
-        res.status(201).send(); //в аккаунтинге достаточно статуса, без сообщения
+        res.status(201).send();
     };
-
-    getAccountById = (req: Request, res: Response) => {
+    getAccountById =  async (req: Request, res: Response) => {
         const id = +req.query.id!;
-        if (!id)
-            throw new HttpError(400, 'No params');
-
-        const reader = this.service.getAccount(id);
-
-        res.json(reader); // почему тут джейсон, а не статус
+        if (!id) throw new HttpError(400, "No params");
+        const account = await this.service.getAccount(id);
+        res.json(account)
+    };
+    removeAccount  = async (req: Request, res: Response) => {
+        const id = +req.query.id!;
+        const account = await this.service.removeAccount(id);
+        res.json(account)
+    };
+    changePassword  = async (req: Request, res: Response) => {
+        const {id, oldPassword, newPassword} = req.body;
+        await this.service.checkPassword(id, oldPassword);
+        await this.service.changePassword(id, newPassword);
+        res.send("Password changed")
 
     };
-
-    removeAccount = (req: Request, res: Response) => {
-
+    editAccount  = async (req: Request, res: Response) => {
+        const id = +req.query.id!;
+        const newReaderData = req.body as UpdateReaderDto;
+        const updated = await this.service.editAccount(id, newReaderData);
+        res.json(updated);
     };
 
-    changePassword = (req: Request, res: Response) => {
-
-    };
-
-    editAccount = (req: Request, res: Response) => {
-
-    };
 
 }
 
