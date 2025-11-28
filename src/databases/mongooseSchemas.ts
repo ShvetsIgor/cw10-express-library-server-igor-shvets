@@ -30,6 +30,7 @@ const readerMongoSchema = new mongoose.Schema({
     email: {type:String, required:true},
     birthDate: {type:String, required:true},
     passHash: {type:String, required:true},
+    roles: {type:[String], required:true, default:'reader'}
 });
 
 export const ReaderModel = mongoose.model('Reader', readerMongoSchema, 'reader_collection');

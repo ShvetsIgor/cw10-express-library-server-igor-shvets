@@ -1,5 +1,6 @@
 import Joi from "joi";
 import {BookDto} from "../model/book.ts";
+import {Roles} from "./libTypes.ts";
 
 
 export const bookJoiSchema = Joi.object<BookDto> ({
@@ -32,4 +33,11 @@ export const UpdateAccountJoiSchema = Joi.object({
     username: Joi.string().min(1).required(),
     email: Joi.string().email().required(),
     birthDate: Joi.string().isoDate().required()
-})
+});
+
+export const updateRolesSchema = Joi.object({
+    roles: Joi.array()
+        .items(Joi.string().valid(...Object.values(Roles)))
+        .min(1)
+        .required()
+});

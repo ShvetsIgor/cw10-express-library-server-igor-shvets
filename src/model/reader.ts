@@ -19,4 +19,5 @@ export type Reader = {
     email:string;
     passHash: string;
     birthDate:string;
+    roles?: string[];
 }

@@ -50,3 +50,11 @@ export const skipRoutes = (skipRoutes: string[]) => {
         next();
     }
 }
+
+export const allowRoles = (...allowed: Roles[]) =>
+    (req: AuthRequest, res: Response, next: NextFunction) => {
+    const roles = req.roles || [];
+        const ok = roles.some(r => allowed.includes(r));
+        if (!ok) throw new HttpError(403, 'You are not allowed to do this action // Error from allowRoles middleware');
+        next();
+}

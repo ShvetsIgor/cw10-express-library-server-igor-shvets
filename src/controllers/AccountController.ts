@@ -9,8 +9,7 @@ class AccountController {
 
     createAccount = async (req: Request, res: Response) => {
         const body = req.body as ReaderDto;
-        const reader: Reader = convertReaderDtoToReader(body);
-        await this.service.createAccount(reader);
+        await this.service.createAccount(body);
         res.status(201).send();
     };
     getAccountById =  async (req: Request, res: Response) => {
@@ -37,6 +36,12 @@ class AccountController {
         const updated = await this.service.editAccount(id, newReaderData);
         res.json(updated);
     };
+
+    changeRolesInAccount  = async (req: Request, res: Response) => {
+        const id = +req.query.id!;
+        const roles = req.body.roles as string[];
+        const updated = await this.service.changeRolesInAccount(id, roles);
+    }
 
 
 }
